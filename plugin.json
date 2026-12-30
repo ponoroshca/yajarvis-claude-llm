@@ -1,0 +1,56 @@
+{
+  "id": "claude-llm",
+  "name": "Claude",
+  "version": "1.0.0",
+  "description": "Текстовая модель Claude для режима «Свой пайплайн»: Opus, Sonnet или Haiku на выбор. Умеет пользоваться инструментами колонки. Нужен свой ключ Claude API.",
+  "author": "ponoroshca",
+  "homepage": "https://github.com/ponoroshca/yajarvis-claude-llm",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "types": ["llm"],
+  "icon": "voice",
+  "provides": ["llm"],
+  "min_core": "0.11.9",
+  "permissions": ["network"],
+  "network_allow": ["api.anthropic.com"],
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "Ключ Claude API",
+      "type": "password",
+      "required": true,
+      "hint": "Создаётся в Claude Console: platform.claude.com. Запросы оплачиваются по тарифам Claude API"
+    },
+    {
+      "key": "model",
+      "label": "Модель",
+      "type": "select",
+      "options": ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"],
+      "option_labels": {
+        "claude-opus-5-6": "Opus 5.6: самая умная",
+        "claude-sonnet-5-6": "Sonnet 5.6: вдвое дешевле",
+        "claude-haiku-5-5": "Haiku 5.5: самая дешёвая"
+      },
+      "default": "claude-opus-5-6",
+      "hint": "Если модель выбрана в профиле ассистента, работает она"
+    },
+    {
+      "key": "effort",
+      "label": "Глубина размышлений",
+      "type": "select",
+      "options": ["low", "medium", "high"],
+      "option_labels": {
+        "low": "Быстрые ответы",
+        "medium": "Средняя",
+        "high": "Думать дольше"
+      },
+      "default": "low",
+      "hint": "Колонка ждёт ответ 20 секунд. На глубоких размышлениях Claude может не успеть"
+    }
+  ],
+  "actions": [
+    { "id": "test-connection", "label": "Проверить связь" }
+  ]
+}
