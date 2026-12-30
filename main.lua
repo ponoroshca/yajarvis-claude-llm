@@ -23,7 +23,7 @@ local SPEECH_RULES = "\n\nОтвет сразу прочитают вслух. �
 
 local REASONS = {
   [401] = "ключ API не подходит, проверьте его в настройках плагина",
-  [402] = "на счёте Claude API закончились деньги",
+  [402] = "на счёте Claude API закончились деньги или кредиты подписки (credit balance)",
   [403] = "доступ закрыт: проверьте права ключа и список стран, где работает Claude API",
   [404] = "эта модель вашему ключу недоступна",
   [413] = "запрос слишком длинный",
@@ -169,7 +169,9 @@ end
 local function fail(response, data)
   local details = type(data.error) == "table" and tostring(data.error.message) or ""
   jarvis.log("Claude ответил " .. response.status .. ": " .. details)
-  local reason = REASONS[response.status] or (details ~= "" and clip(details, 200)) or "неизвестная ошибка"
+  -- Код для пустого счёта в справочнике не назван, поэтому узнаём его ещё и по тексту.
+  local empty = details:find("credit balance", 1, true)
+  local reason = REASONS[empty and 402 or response.status] or (details ~= "" and clip(details, 200)) or "неизвестная ошибка"
   -- По метке retry ядро само говорит, через сколько повторить.
   local wait = response.headers and tonumber(response.headers["retry-after"])
   if wait then reason = reason .. " [retry=" .. math.ceil(wait) .. "s]" end
