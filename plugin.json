@@ -1,7 +1,7 @@
 {
   "id": "claude-llm",
   "name": "Claude",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Текстовая модель Claude для режима «Свой пайплайн»: Opus, Sonnet или Haiku на выбор. Умеет пользоваться инструментами колонки. Нужен ключ Claude API: с оплатой или на кредитах подписки Max, Ultra, Team.",
   "author": "ponoroshca",
   "homepage": "https://github.com/ponoroshca/yajarvis-claude-llm",

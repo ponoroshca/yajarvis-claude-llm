@@ -34,6 +34,8 @@ local REASONS = {
 }
 local ORGANIZATION_KEY = "неверный API-ключ: он создан на всю организацию, а нужен для одного рабочего пространства. "
   .. "Создайте новый и выберите пространство в поле Scope"
+local UNSUPPORTED_COUNTRY = "Claude API не принимает запросы из этой страны, ключ ни при чём. "
+  .. "Список стран есть в README плагина"
 
 local function api_key()
   return (tostring(jarvis.settings.api_key or ""):gsub("%s+", ""))
@@ -172,9 +174,10 @@ local function fail(response, data)
   local details = type(data.error) == "table" and tostring(data.error.message) or ""
   jarvis.log("Claude ответил " .. response.status .. ": " .. details)
   local reason = REASONS[response.status]
-  -- По коду эти два случая не отличить от остальных ошибок, поэтому узнаём их по тексту.
+  -- По коду эти случаи не отличить от остальных ошибок, поэтому узнаём их по тексту.
   if details:find("credit balance", 1, true) then reason = REASONS[402] end
   if details:find("anthropic-workspace-id", 1, true) then reason = ORGANIZATION_KEY end
+  if details:find("Request not allowed", 1, true) then reason = UNSUPPORTED_COUNTRY end
   reason = reason or (details ~= "" and clip(details, 200)) or "неизвестная ошибка"
   -- По метке retry ядро само говорит, через сколько повторить.
   local wait = response.headers and tonumber(response.headers["retry-after"])
