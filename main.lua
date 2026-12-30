@@ -22,7 +22,7 @@ local SPEECH_RULES = "\n\nОтвет сразу прочитают вслух. �
   .. "Укладывайся в несколько предложений, длинный рассказ дели на части и предлагай продолжить."
 
 local REASONS = {
-  [401] = "ключ API не подходит, проверьте его в настройках плагина",
+  [401] = "ключ API не подходит или его срок истёк, проверьте его в настройках плагина",
   [402] = "на счёте Claude API закончились деньги или кредиты подписки (credit balance)",
   [403] = "доступ закрыт: проверьте права ключа и список стран, где работает Claude API",
   [404] = "эта модель вашему ключу недоступна",
@@ -32,6 +32,8 @@ local REASONS = {
   [504] = "сервис не успел ответить, повторите",
   [529] = "сервис перегружен, повторите чуть позже",
 }
+local ORGANIZATION_KEY = "неверный API-ключ: он создан на всю организацию, а нужен для одного рабочего пространства. "
+  .. "Создайте новый и выберите пространство в поле Scope"
 
 local function api_key()
   return (tostring(jarvis.settings.api_key or ""):gsub("%s+", ""))
@@ -169,9 +171,11 @@ end
 local function fail(response, data)
   local details = type(data.error) == "table" and tostring(data.error.message) or ""
   jarvis.log("Claude ответил " .. response.status .. ": " .. details)
-  -- Код для пустого счёта в справочнике не назван, поэтому узнаём его ещё и по тексту.
-  local empty = details:find("credit balance", 1, true)
-  local reason = REASONS[empty and 402 or response.status] or (details ~= "" and clip(details, 200)) or "неизвестная ошибка"
+  local reason = REASONS[response.status]
+  -- По коду эти два случая не отличить от остальных ошибок, поэтому узнаём их по тексту.
+  if details:find("credit balance", 1, true) then reason = REASONS[402] end
+  if details:find("anthropic-workspace-id", 1, true) then reason = ORGANIZATION_KEY end
+  reason = reason or (details ~= "" and clip(details, 200)) or "неизвестная ошибка"
   -- По метке retry ядро само говорит, через сколько повторить.
   local wait = response.headers and tonumber(response.headers["retry-after"])
   if wait then reason = reason .. " [retry=" .. math.ceil(wait) .. "s]" end
