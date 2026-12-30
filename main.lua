@@ -34,8 +34,8 @@ local REASONS = {
 }
 local ORGANIZATION_KEY = "неверный API-ключ: он создан на всю организацию, а нужен для одного рабочего пространства. "
   .. "Создайте новый и выберите пространство в поле Scope"
-local UNSUPPORTED_COUNTRY = "Claude API не принимает запросы из этой страны, ключ ни при чём. "
-  .. "Список стран есть в README плагина"
+local UNSUPPORTED_COUNTRY = "Claude API не доступен из вашей страны. "
+  .. "Включите VPN для этого плагина: Настройки \xE2\x86\x92 Голос и ИИ \xE2\x86\x92 Подключение \xE2\x86\x92 Claude"
 
 local function api_key()
   return (tostring(jarvis.settings.api_key or ""):gsub("%s+", ""))

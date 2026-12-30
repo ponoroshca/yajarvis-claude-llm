@@ -1,7 +1,7 @@
 {
   "id": "claude-llm",
   "name": "Claude",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Текстовая модель Claude для режима «Свой пайплайн»: Opus, Sonnet или Haiku на выбор. Умеет пользоваться инструментами колонки. Нужен ключ Claude API: с оплатой или на кредитах подписки Max, Ultra, Team.",
   "author": "ponoroshca",
   "homepage": "https://github.com/ponoroshca/yajarvis-claude-llm",
@@ -21,7 +21,7 @@
       "label": "Ключ Claude API",
       "type": "password",
       "required": true,
-      "hint": "Создаётся в Claude Console: platform.claude.com. Оплата по тарифам Claude API или кредитами, которые каждый месяц входят в подписки Max, Ultra и Team. Как создать ключ и получить кредиты: кнопка «Репозиторий» вверху страницы"
+      "hint": "Создаётся в Claude Console: platform.claude.com. Оплата по тарифам Claude API или кредитами подписок Max, Ultra и Team. В России включите VPN для этого плагина: Настройки \u2192 Голос и ИИ \u2192 Подключение \u2192 Claude. Подробнее: кнопка «Репозиторий» вверху"
     },
     {
       "key": "model",
